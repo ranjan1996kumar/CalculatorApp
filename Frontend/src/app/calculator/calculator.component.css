@@ -1,0 +1,124 @@
+.page {
+  display: flex;
+  gap: 24px;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 48px 16px;
+  flex-wrap: wrap;
+}
+
+.calculator {
+  width: 320px;
+  background: #fff;
+  border-radius: 12px;
+  border: 1px solid #d9dee5;
+  overflow: hidden;
+}
+
+.display {
+  padding: 20px 18px 16px;
+  background: #1f2933;
+  color: #fff;
+  text-align: right;
+  min-height: 110px;
+}
+
+.expression {
+  font-size: 26px;
+  word-break: break-all;
+}
+
+.result {
+  margin-top: 8px;
+  font-size: 18px;
+  color: #9fb3c8;
+  min-height: 22px;
+}
+
+.error {
+  margin-top: 8px;
+  font-size: 13px;
+  color: #ff8a80;
+}
+
+.keypad {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1px;
+  background: #d9dee5;
+}
+
+.key {
+  height: 60px;
+  border: none;
+  font-size: 20px;
+  background: #fff;
+  cursor: pointer;
+}
+
+.key:hover { background: #f1f4f8; }
+.key:active { background: #e3e8ef; }
+
+.key.op { background: #f6f8fa; color: #2f6fb3; }
+.key.action { background: #f6f8fa; color: #c0392b; }
+.key.equals { background: #2f6fb3; color: #fff; }
+.key.equals:hover { background: #285f9a; }
+.key.equals:disabled { background: #7fa6cf; cursor: default; }
+.key.wide { grid-column: span 2; }
+
+.history {
+  width: 280px;
+  background: #fff;
+  border-radius: 12px;
+  border: 1px solid #d9dee5;
+  padding: 14px 16px;
+  max-height: 470px;
+  overflow-y: auto;
+}
+
+.history-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.history h3 {
+  margin: 0;
+  font-size: 16px;
+}
+
+.link {
+  border: none;
+  background: none;
+  color: #2f6fb3;
+  cursor: pointer;
+  font-size: 13px;
+}
+
+.empty {
+  color: #7b8794;
+  font-size: 14px;
+}
+
+ul {
+  list-style: none;
+  margin: 10px 0 0;
+  padding: 0;
+}
+
+li {
+  padding: 8px 4px;
+  border-bottom: 1px solid #eef1f5;
+  text-align: right;
+  cursor: pointer;
+}
+
+li:hover { background: #f6f8fa; }
+
+.h-expr {
+  font-size: 13px;
+  color: #7b8794;
+  word-break: break-all;
+}
+
+.h-result { font-size: 17px; }

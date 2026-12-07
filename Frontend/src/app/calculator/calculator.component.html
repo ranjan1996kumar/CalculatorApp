@@ -1,0 +1,41 @@
+<div class="page">
+    <div class="calculator">
+        <div class="display">
+            <div class="expression">{{ expression || '0' }}</div>
+            <div class="result" *ngIf="!error">
+                <span *ngIf="loading">...</span>
+                <span *ngIf="!loading && result">= {{ result }}</span>
+            </div>
+            <div class="error" *ngIf="error">{{ error }}</div>
+        </div>
+
+        <div class="keypad">
+            <button
+                    *ngFor="let key of keys"
+                    type="button"
+                    [class]="'key ' + key.type"
+                    [class.wide]="key.wide"
+                    [disabled]="key.type === 'equals' && loading"
+                    (mousedown)="$event.preventDefault()"
+                    (click)="onKey(key)">
+                {{ key.label }}
+            </button>
+        </div>
+    </div>
+
+    <div class="history">
+        <div class="history-header">
+            <h3>History</h3>
+            <button type="button" class="link" *ngIf="history.length" (click)="clearHistory()">Clear</button>
+        </div>
+
+        <p class="empty" *ngIf="!history.length">No calculations yet</p>
+
+        <ul>
+            <li *ngFor="let item of history" (click)="useFromHistory(item)" title="Click to reuse">
+                <div class="h-expr">{{ displayExpression(item.expression) }}</div>
+                <div class="h-result">= {{ item.result }}</div>
+            </li>
+        </ul>
+    </div>
+</div>
