@@ -31,29 +31,3 @@ When you press equals, Angular sends the expression to `POST /api/calculator/eva
 | POST   | /api/calculator/evaluate | Calculate an expression |
 | GET    | /api/calculator/history  | Get recent calculations |
 | DELETE | /api/calculator/history  | Clear history           |
-
-## Running locally
-
-**Backend**
-
-```
-mvn spring-boot:run
-```
-
-Runs on http://localhost:8080
-
-**Frontend**
-
-```
-cd Frontend
-npm install
-npm start
-```
-
-Then open the address shown in the terminal, usually http://localhost:4200.
-
-## What I'd add next
-
-- Save history to a database (H2 or Oracle)
-- Unit tests for the Angular component
-- A Docker setup so both parts start with one command
